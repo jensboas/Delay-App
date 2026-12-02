@@ -1,29 +1,21 @@
-# Schön Replay – iPad Web-App (PWA)
+# Schön Replay v2 – flüssige Zeitverzögerung (iPad-PWA)
 
-Diese Version ist für Safari auf dem iPad ausgelegt und kann zum Home-Bildschirm hinzugefügt werden.
+## Update einspielen
+1. Ersetze `index.html`, `sw.js` und `README.md` auf deinem HTTPS-Host. `manifest.webmanifest` und die beiden Icons bleiben unverändert.
+2. Öffne die App einmal mit WLAN. Falls noch die alte Version erscheint: App schließen und ein zweites Mal öffnen (der neue Cache `v2` wird dann aktiv).
+3. Ab dann läuft die App komplett ohne Internet.
 
-## Installation auf dem iPad
-1. Die Dateien müssen unter einer HTTPS-Adresse veröffentlicht werden. Kamera-Zugriff funktioniert aus Sicherheitsgründen nicht, wenn `index.html` einfach aus der Dateien-App geöffnet wird.
-2. Öffne die HTTPS-Adresse in Safari auf dem iPad.
-3. Tippe auf Teilen (Quadrat mit Pfeil nach oben).
-4. Wähle „Zum Home-Bildschirm“ und bestätige.
-5. Starte „Schön Replay“ über das neue Symbol.
-6. Tippe auf „Kamera starten“ und erlaube den Kamerazugriff.
+## Was neu ist
+- Bis zu 30 oder 60 Bilder pro Sekunde statt vorher ca. 4.
+- Aufnahme bildgenau über `requestVideoFrameCallback`, Wiedergabe im Takt des Displays. Bilder werden vorab dekodiert und auf einer Zeichenfläche angezeigt (kein Flackern).
+- Seitenverhältnis bleibt immer erhalten, also keine Verzerrung.
+- Einstellbar: Verzögerung (3–60 s), Bildrate (30/60), Bildgröße (Schnell 640 / Standard 960 / Scharf 1280).
+- Bildschirm bleibt während der Aufnahme an (Wake Lock, iPadOS 16.4+).
 
-## Enthalten
-- Zeitversatz: 5 / 15 / 30 / 60 Sekunden
-- iPad-Kamera (bevorzugt Rückkamera)
-- Vollbildmodus
-- Bildpuffer nur im Arbeitsspeicher; keine Videodatei, kein Upload, kein Export
-- Stoppen leert den Puffer
-- App-Shell kann nach erstem Laden offline starten; Kamerafunktion benötigt weiterhin Browser-/Geräteberechtigungen
+## Keine Speicherung
+Alle Bilder liegen nur als kleine JPEGs im Arbeitsspeicher und werden nach Ablauf der Verzögerung sofort gelöscht. Keine Datei, kein Upload, kein Export. „Stoppen & löschen“ leert alles.
 
-## Wichtige technische Hinweise
-- Die Web-App nimmt aus dem Kamerastream alle 250 ms einen verkleinerten JPEG-Bildframe (max. 640 px Breite) auf und hält nur das benötigte Zeitfenster plus kleinen Puffer im JavaScript-Arbeitsspeicher.
-- Das ist eine verzögerte Bildfolge mit etwa 4 Bildern pro Sekunde, kein flüssiges Video. Das reduziert den Speicherbedarf auf dem iPad.
-- Safari/iPadOS kann Kamerazugriff unterbrechen, wenn die App in den Hintergrund wechselt oder das Gerät gesperrt wird. Die App stoppt beim Verlassen des sichtbaren Fensters und leert dann den Puffer.
-- Für Personenaufnahmen: sichtbare Nutzung, Information der betroffenen Personen und erforderliche Einwilligungen sicherstellen.
-- Vor öffentlichem Einsatz auf dem konkreten iPad und iPadOS testen.
-
-## Hosting
-Lade alle Dateien und Unterordner dieses Pakets unverändert auf einen Webhost mit HTTPS (z.B. GitHub Pages oder einen anderen statischen HTTPS-Host). Danach die veröffentlichte URL in Safari öffnen.
+## Tipps für schnelle Bewegungen
+- Gutes Licht: Die Kamera kann dann kurz belichten, das Bild wird schärfer und bleibt bei 60 Bildern/s.
+- Bei Rucklern „Bildgröße“ auf Schnell oder „Bildrate“ auf 30 stellen.
+- Lange Verzögerungen (60 s) mit „Scharf“ brauchen mehr Arbeitsspeicher; „Standard“ reicht meist.
