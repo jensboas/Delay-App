@@ -1,86 +1,77 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#527967">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Schön Replay">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Schön Replay</title>
-  <style>
-    :root { color-scheme: light; --mint:#b9d9c9; --dark:#527967; --pale:#f2f8f4; --ink:#30483b; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--pale); color:var(--ink); }
-    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 18px 14px; background:#fff; box-shadow:0 2px 12px #203b2c12; }
-    h1 { margin:0; font-size:clamp(21px,4vw,30px); color:var(--dark); }
-    .sub { margin:3px 0 0; color:#68796f; font-size:13px; }
-    .status { display:flex; align-items:center; gap:7px; font-size:11px; font-weight:800; letter-spacing:.04em; white-space:nowrap; }
-    .dot { width:10px;height:10px;border-radius:50%;background:#999; }
-    .dot.live { background:#d64c4c; box-shadow:0 0 0 4px #d64c4c20; }
-    main { max-width:1100px; margin:auto; padding:18px; }
-    .screen { position:relative; background:#101713; border-radius:18px; min-height:220px; aspect-ratio:16/9; overflow:hidden; display:grid; place-items:center; box-shadow:0 8px 26px #1c3b2c18; }
-    #playback { width:100%;height:100%;object-fit:contain;display:none; }
-    .placeholder { color:#dce9e0; text-align:center; padding:25px; max-width:400px; }
-    .placeholder .symbol { font-size:42px; margin-bottom:12px; }
-    .screen-label { position:absolute; left:12px; top:12px; color:white; background:#0009; border-radius:20px; padding:7px 10px; font-size:11px; font-weight:700; }
-    #fullBtn { position:absolute; right:12px; bottom:12px; border:0; border-radius:30px; background:#ffffffdf; color:#253d30; padding:10px 14px; font-weight:700; }
-    .panel { margin-top:16px; background:#fff; border-radius:16px; padding:16px; box-shadow:0 3px 14px #1c3b2c0c; }
-    .panel h2 { font-size:16px; margin:0 0 12px; }
-    .choices { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
-    .choice { border:1px solid #c9ddd1; border-radius:11px; background:#fff; padding:12px 4px; color:var(--ink); font-size:14px; font-weight:700; }
-    .choice[aria-pressed="true"] { background:var(--dark); color:white; border-color:var(--dark); }
-    .actions { display:flex; gap:10px; margin-top:14px; }
-    button { font:inherit; cursor:pointer; touch-action:manipulation; }
-    .action { flex:1; border:0; border-radius:12px; padding:14px 12px; font-weight:750; }
-    #startBtn { background:var(--dark);color:white; }
-    #stopBtn { background:#f7e9e9;color:#9a3434; }
-    button:disabled { opacity:.42; cursor:not-allowed; }
-    .message { margin:12px 0 0; font-size:13px; color:#65756b; line-height:1.45; }
-    .progress { height:6px; background:#e6eee8; border-radius:20px; overflow:hidden; margin-top:10px; }
-    #progressFill { height:100%; width:0; background:#79a98d; transition:width .15s linear; }
-    .privacy { font-size:12px; line-height:1.5; color:#627168; padding:4px 2px 18px; }
-    .privacy strong { color:#405c4b; }
-    body.fullscreen-mode { background:#000; }
-    body.fullscreen-mode header, body.fullscreen-mode .controls, body.fullscreen-mode .privacy { display:none; }
-    body.fullscreen-mode main { max-width:none; padding:0; height:100dvh; display:grid; place-items:center; }
-    body.fullscreen-mode .screen { width:100%;height:100dvh;aspect-ratio:auto;border-radius:0;box-shadow:none; }
-    body.fullscreen-mode #fullBtn { bottom:calc(18px + env(safe-area-inset-bottom)); }
-    @media (orientation:landscape) and (max-height:520px) {
-      main { padding:8px; }
-      .screen { max-height:calc(100dvh - 16px); }
-      header { padding-top:8px;padding-bottom:8px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#527967">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Schön Replay">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Schön Replay</title>
+<style>
+:root{color-scheme:light;--dark:#527967;--pale:#f2f8f4;--ink:#30483b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--pale);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:#fff;box-shadow:0 2px 12px #203b2c12}
+h1{margin:0;font-size:clamp(21px,4vw,30px);color:var(--dark)}
+.sub{margin:3px 0 0;color:#68796f;font-size:13px}
+.status{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#999}
+.dot.live{background:#d64c4c;box-shadow:0 0 0 4px #d64c4c20}
+main{max-width:1100px;margin:auto;padding:18px}
+.screen{position:relative;background:#101713;border-radius:18px;min-height:220px;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}
+#playback{width:100%;height:100%;object-fit:contain;display:none}
+.placeholder{color:#dce9e0;text-align:center;padding:25px;max-width:400px}
+.placeholder .symbol{font-size:42px;margin-bottom:12px}
+.screen-label{position:absolute;left:12px;top:12px;color:#fff;background:#0009;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:700}
+#fullBtn{position:absolute;right:12px;bottom:12px;border:0;border-radius:30px;background:#ffffffdf;color:#253d30;padding:10px 14px;font-weight:700}
+.panel{margin-top:16px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 3px 14px #1c3b2c0c}
+.panel h2{font-size:15px;margin:14px 0 8px}.panel h2:first-child{margin-top:0}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}
+.choice{border:1px solid #c9ddd1;border-radius:11px;background:#fff;padding:12px 4px;color:var(--ink);font-size:14px;font-weight:700}
+.choice[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.actions{display:flex;gap:10px;margin-top:16px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.action{flex:1;border:0;border-radius:12px;padding:14px 12px;font-weight:750}
+#startBtn{background:var(--dark);color:#fff}
+#stopBtn{background:#f7e9e9;color:#9a3434}
+button:disabled{opacity:.42;cursor:not-allowed}
+.message{margin:12px 0 0;font-size:13px;color:#65756b;line-height:1.45}
+.progress{height:6px;background:#e6eee8;border-radius:20px;overflow:hidden;margin-top:14px}
+#progressFill{height:100%;width:0;background:#79a98d}
+.privacy{font-size:12px;line-height:1.5;color:#627168;padding:4px 2px 18px}
+body.fullscreen-mode{background:#000}
+body.fullscreen-mode header,body.fullscreen-mode .controls,body.fullscreen-mode .privacy{display:none}
+body.fullscreen-mode main{max-width:none;padding:0;height:100dvh;display:grid;place-items:center}
+body.fullscreen-mode .screen{width:100%;height:100dvh;aspect-ratio:auto;border-radius:0}
+body.fullscreen-mode #fullBtn{bottom:calc(18px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:520px){main{padding:8px}.screen{max-height:calc(100dvh - 16px)}header{padding-top:8px;padding-bottom:8px}}
+</style>
 </head>
 <body>
 <header>
-  <div><h1>🌿 Schön Replay</h1><p class="sub">Zeitversetzte Kamerawiedergabe</p></div>
+  <div><h1>🌿 Schön Replay</h1><p class="sub">Zeitversetzte Kamerawiedergabe · flüssig &amp; offline</p></div>
   <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">GESTOPPT</span></div>
 </header>
-
 <main>
-  <section class="screen" id="screen">
-    <div class="placeholder" id="placeholder">
-      <div class="symbol">▣</div>
-      <strong>Die verzögerte Szene erscheint hier.</strong>
-      <p>Starte die Kamera und warte, bis der gewählte Zeitpuffer gefüllt ist.</p>
-    </div>
-    <img id="playback" alt="Zeitversetzte Kamerawiedergabe">
+  <section class="screen">
+    <div class="placeholder" id="placeholder"><div class="symbol">▣</div><strong>Die verzögerte Szene erscheint hier.</strong><p>Starte die Kamera und warte, bis der Zeitpuffer gefüllt ist.</p></div>
+    <canvas id="playback"></canvas>
     <div class="screen-label" id="screenLabel">ZEITVERSATZ · BEREIT</div>
     <button id="fullBtn" type="button">⛶ Vollbild</button>
   </section>
-
   <section class="panel controls">
-    <h2>Zeitverzögerung auswählen</h2>
-    <div class="choices" role="group" aria-label="Zeitverzögerung">
-      <button class="choice" data-delay="5" aria-pressed="false">5 Sek.</button>
-      <button class="choice" data-delay="15" aria-pressed="true">15 Sek.</button>
-      <button class="choice" data-delay="30" aria-pressed="false">30 Sek.</button>
-      <button class="choice" data-delay="60" aria-pressed="false">60 Sek.</button>
+    <h2>Zeitverzögerung</h2>
+    <div class="choices" data-group="delay">
+      <button class="choice" data-v="3">3 Sek.</button><button class="choice" data-v="5">5 Sek.</button><button class="choice" data-v="10">10 Sek.</button>
+      <button class="choice" data-v="15">15 Sek.</button><button class="choice" data-v="30">30 Sek.</button><button class="choice" data-v="60">60 Sek.</button>
     </div>
+    <h2>Bildrate</h2>
+    <div class="choices" data-group="fps"><button class="choice" data-v="30">30 Bilder/s</button><button class="choice" data-v="60">60 Bilder/s</button></div>
+    <h2>Bildgröße</h2>
+    <div class="choices" data-group="res"><button class="choice" data-v="640">Schnell</button><button class="choice" data-v="960">Standard</button><button class="choice" data-v="1280">Scharf</button></div>
     <div class="progress"><div id="progressFill"></div></div>
     <p class="message" id="message" aria-live="polite">Zum Starten bitte Kamerazugriff erlauben.</p>
     <div class="actions">
@@ -88,162 +79,141 @@
       <button class="action" id="stopBtn" disabled>■ Stoppen &amp; löschen</button>
     </div>
   </section>
-
-  <p class="privacy"><strong>Datenschutz:</strong> Die App verarbeitet Bilder nur lokal im Arbeitsspeicher des iPads. Es wird keine Videodatei angelegt, nichts hochgeladen und kein Export angeboten. Der Bildpuffer wird laufend auf das benötigte Zeitfenster begrenzt und beim Stoppen geleert. Informiere alle gefilmten Personen und hole erforderliche Einwilligungen ein.</p>
+  <p class="privacy"><strong>Datenschutz:</strong> Die Bilder liegen nur kurz im Arbeitsspeicher des iPads. Es wird keine Videodatei angelegt, nichts gespeichert, nichts hochgeladen und kein Export angeboten. Alte Bilder werden laufend gelöscht, beim Stoppen wird alles geleert. Informiere alle gefilmten Personen.</p>
 </main>
-
 <script>
 (() => {
-  const img = document.getElementById('playback');
-  const placeholder = document.getElementById('placeholder');
-  const message = document.getElementById('message');
-  const statusDot = document.getElementById('statusDot');
-  const statusText = document.getElementById('statusText');
-  const screenLabel = document.getElementById('screenLabel');
-  const progressFill = document.getElementById('progressFill');
-  const startBtn = document.getElementById('startBtn');
-  const stopBtn = document.getElementById('stopBtn');
-  const fullBtn = document.getElementById('fullBtn');
+  const $ = id => document.getElementById(id);
+  const cv = $('playback'), ctx = cv.getContext('2d', { alpha: false });
+  const placeholder = $('placeholder'), message = $('message'), screenLabel = $('screenLabel');
+  const progressFill = $('progressFill'), startBtn = $('startBtn'), stopBtn = $('stopBtn'), fullBtn = $('fullBtn');
+  const cfg = { delay: 15, fps: 30, res: 960 };
+  let stream = null, running = false, frames = [], inflight = 0, shown = null;
+  let lastCap = 0, startT = 0, count = 0, fps = 0, wake = null, fpsTimer = null;
+  const cap = document.createElement('canvas'), cctx = cap.getContext('2d', { alpha: false });
+  const video = document.createElement('video');
+  video.muted = true; video.playsInline = true; video.setAttribute('playsinline', '');
 
-  let delay = 15;
-  let stream = null;
-  let captureTimer = null;
-  let playbackTimer = null;
-  let frames = [];
-  let currentURL = null;
-  let lastShownTime = -1;
-  let captureCanvas = document.createElement('canvas');
-  let captureContext = captureCanvas.getContext('2d', { alpha:false });
-  let video = document.createElement('video');
-  video.muted = true;
-  video.playsInline = true;
-  video.autoplay = true;
-
-  document.querySelectorAll('.choice').forEach(button => {
-    button.addEventListener('click', () => {
-      delay = Number(button.dataset.delay);
-      document.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-      message.textContent = stream ? `Zeitverzögerung auf ${delay} Sekunden geändert. Puffer wird angepasst.` : `Ausgewählt: ${delay} Sekunden.`;
-      pruneFrames();
+  document.querySelectorAll('.choices').forEach(group => {
+    const key = group.dataset.group;
+    const buttons = group.querySelectorAll('.choice');
+    buttons.forEach(b => {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.v) === cfg[key]));
+      b.addEventListener('click', () => {
+        cfg[key] = Number(b.dataset.v);
+        buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        if (!running) message.textContent = 'Einstellung gespeichert.';
+      });
     });
   });
 
-  function setStatus(active) {
-    statusDot.classList.toggle('live', active);
-    statusText.textContent = active ? 'KAMERA AKTIV' : 'GESTOPPT';
-    startBtn.disabled = active;
-    stopBtn.disabled = !active;
+  function setStatus(on) {
+    $('statusDot').classList.toggle('live', on);
+    $('statusText').textContent = on ? 'KAMERA AKTIV' : 'GESTOPPT';
+    startBtn.disabled = on; stopBtn.disabled = !on;
   }
 
-  function pruneFrames() {
-    const cutoff = performance.now() - (delay + 2) * 1000;
-    while (frames.length && frames[0].time < cutoff) frames.shift();
-    // Extra hard ceiling to avoid unbounded memory use if a browser timer stalls.
-    while (frames.length > 280) frames.shift();
+  /* ---- Aufnahme: jedes Kamerabild als kleines JPEG nur im RAM ---- */
+  function schedule() {
+    if (!running) return;
+    if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(onFrame);
+    else requestAnimationFrame(onFrame);
+  }
+  function onFrame() { if (!running) return; grab(); schedule(); }
+  function grab() {
+    const now = performance.now();
+    if (!video.videoWidth || inflight >= 3 || now - lastCap < 1000 / cfg.fps - 6) return;
+    lastCap = now;
+    const w = Math.min(cfg.res, video.videoWidth), h = Math.round(video.videoHeight * w / video.videoWidth);
+    if (cap.width !== w || cap.height !== h) { cap.width = w; cap.height = h; }
+    cctx.drawImage(video, 0, 0, w, h);
+    inflight++;
+    cap.toBlob(blob => {
+      inflight--;
+      if (!running || !blob) return;
+      frames.push({ t: now, blob, bmp: null, dec: false, dead: false });
+      if (frames.length > 1 && frames[frames.length - 2].t > now) frames.sort((a, b) => a.t - b.t);
+      count++;
+    }, 'image/jpeg', 0.75);
   }
 
-  function captureFrame() {
-    if (!stream || video.readyState < 2 || !video.videoWidth) return;
-    const maxWidth = 640;
-    const scale = Math.min(1, maxWidth / video.videoWidth);
-    const width = Math.round(video.videoWidth * scale);
-    const height = Math.round(video.videoHeight * scale);
-    if (captureCanvas.width !== width || captureCanvas.height !== height) {
-      captureCanvas.width = width;
-      captureCanvas.height = height;
+  /* ---- Wiedergabe: Bildwechsel im Takt des Displays, vorab dekodiert ---- */
+  function decode(f) {
+    if (f.dec || !f.blob) return;
+    f.dec = true;
+    createImageBitmap(f.blob).then(b => {
+      if (!running || f.dead) { b.close(); return; }
+      f.bmp = b; f.blob = null;
+    }).catch(() => { f.dead = true; });
+  }
+  function drop(f) { f.dead = true; if (f.bmp) { f.bmp.close(); f.bmp = null; } f.blob = null; }
+  function loop() {
+    if (!running) return;
+    const now = performance.now(), target = now - cfg.delay * 1000;
+    let lo = 0, hi = frames.length - 1, idx = -1;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (frames[m].t <= target) { idx = m; lo = m + 1; } else hi = m - 1; }
+    if (idx >= 0) {
+      for (let i = idx; i < Math.min(frames.length, idx + 8); i++) decode(frames[i]);
+      for (let i = idx; i >= Math.max(0, idx - 8); i--) {
+        const f = frames[i];
+        if (f.bmp) { if (f !== shown) draw(f); break; }
+      }
+      let cut = 0;
+      while (cut < idx - 3) { drop(frames[cut]); cut++; }
+      if (cut) frames.splice(0, cut);
     }
-    captureContext.drawImage(video, 0, 0, width, height);
-    const stamp = performance.now();
-    captureCanvas.toBlob(blob => {
-      if (!blob || !stream) return;
-      frames.push({ time: stamp, blob });
-      pruneFrames();
-      updateProgress();
-    }, 'image/jpeg', 0.58);
-  }
-
-  function updateProgress() {
-    const oldest = frames.length ? frames[0].time : performance.now();
-    const newest = frames.length ? frames[frames.length - 1].time : performance.now();
-    const buffered = Math.max(0, (newest - oldest) / 1000);
-    const pct = Math.min(100, buffered / delay * 100);
-    progressFill.style.width = `${pct}%`;
+    const pct = Math.min(100, (now - startT) / (cfg.delay * 1000) * 100);
+    progressFill.style.width = pct + '%';
     if (pct < 100) {
-      message.textContent = `Puffer wird gefüllt: ${Math.floor(buffered)} von ${delay} Sekunden.`;
+      message.textContent = `Puffer wird gefüllt: ${Math.floor((now - startT) / 1000)} von ${cfg.delay} Sekunden.`;
       screenLabel.textContent = 'PUFFER WIRD GEFÜLLT';
     } else {
-      message.textContent = `Wiedergabe läuft mit ${delay} Sekunden Verzögerung.`;
-      screenLabel.textContent = `ZEITVERSATZ · ${delay} SEK.`;
+      message.textContent = `Wiedergabe mit ${cfg.delay} Sekunden Verzögerung · ${fps} Bilder/s aufgenommen.`;
+      screenLabel.textContent = `ZEITVERSATZ · ${cfg.delay} SEK.`;
     }
+    requestAnimationFrame(loop);
   }
-
-  function showDelayedFrame() {
-    if (!stream) return;
-    const target = performance.now() - delay * 1000;
-    let selected = null;
-    for (let i = frames.length - 1; i >= 0; i--) {
-      if (frames[i].time <= target) { selected = frames[i]; break; }
-    }
-    if (selected && selected.time !== lastShownTime) {
-      lastShownTime = selected.time;
-      const newURL = URL.createObjectURL(selected.blob);
-      img.onload = () => {
-        if (currentURL && currentURL !== newURL) URL.revokeObjectURL(currentURL);
-        currentURL = newURL;
-      };
-      img.src = newURL;
-      img.style.display = 'block';
-      placeholder.style.display = 'none';
-      screenLabel.textContent = `ZEITVERSATZ · ${delay} SEK.`;
-    }
-    pruneFrames();
-    updateProgress();
+  function draw(f) {
+    if (cv.width !== f.bmp.width || cv.height !== f.bmp.height) { cv.width = f.bmp.width; cv.height = f.bmp.height; }
+    ctx.drawImage(f.bmp, 0, 0);
+    shown = f;
+    cv.style.display = 'block'; placeholder.style.display = 'none';
   }
 
   async function startCamera() {
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-      message.textContent = 'Kamerazugriff benötigt eine sichere HTTPS-Adresse. Bitte die Web-App über ihre veröffentlichte HTTPS-Adresse öffnen (nicht direkt als Datei).';
+      message.textContent = 'Kamerazugriff braucht die installierte Web-App bzw. eine HTTPS-Adresse (nicht direkt als Datei öffnen).';
       return;
     }
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 15, max: 20 } }
-      });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: {
+        facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } } });
       video.srcObject = stream;
       await video.play();
-      frames = [];
-      lastShownTime = -1;
+      frames = []; shown = null; inflight = 0; count = 0; fps = 0; lastCap = 0; startT = performance.now();
+      running = true;
       setStatus(true);
-      message.textContent = 'Kamera aktiv. Der Zeitpuffer wird aufgebaut.';
-      captureTimer = setInterval(captureFrame, 250); // up to 4 still frames per second in RAM
-      playbackTimer = setInterval(showDelayedFrame, 100);
-    } catch (error) {
-      stream = null;
-      setStatus(false);
-      const reason = error.name === 'NotAllowedError' ? 'Kamerazugriff wurde nicht erlaubt. Bitte in den Safari-Einstellungen freigeben.' :
-        error.name === 'NotFoundError' ? 'Keine passende Kamera gefunden.' : 'Kamera konnte nicht gestartet werden: ' + error.message;
-      message.textContent = reason;
+      schedule(); requestAnimationFrame(loop);
+      fpsTimer = setInterval(() => { fps = count; count = 0; }, 1000);
+      try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (_) {}
+    } catch (e) {
+      stream = null; running = false; setStatus(false);
+      message.textContent = e.name === 'NotAllowedError' ? 'Kamerazugriff wurde nicht erlaubt. Bitte in den Safari-Einstellungen freigeben.'
+        : e.name === 'NotFoundError' ? 'Keine passende Kamera gefunden.' : 'Kamera konnte nicht gestartet werden: ' + e.message;
     }
   }
 
   function stopCamera() {
-    clearInterval(captureTimer);
-    clearInterval(playbackTimer);
-    captureTimer = playbackTimer = null;
-    if (stream) stream.getTracks().forEach(track => track.stop());
-    stream = null;
-    video.srcObject = null;
-    frames = [];
-    lastShownTime = -1;
-    if (currentURL) URL.revokeObjectURL(currentURL);
-    currentURL = null;
-    img.removeAttribute('src');
-    img.style.display = 'none';
-    placeholder.style.display = 'block';
+    running = false;
+    clearInterval(fpsTimer);
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; video.srcObject = null;
+    frames.forEach(drop); frames = []; shown = null;
+    if (wake) { wake.release().catch(() => {}); wake = null; }
+    cv.width = cv.height = 1; cv.style.display = 'none'; placeholder.style.display = 'block';
     progressFill.style.width = '0%';
     screenLabel.textContent = 'ZEITVERSATZ · BEREIT';
-    message.textContent = 'Kamera gestoppt. Der temporäre Bildpuffer wurde geleert.';
+    message.textContent = 'Kamera gestoppt. Der Bildpuffer wurde geleert.';
     setStatus(false);
   }
 
@@ -251,16 +221,12 @@
     const on = document.body.classList.contains('fullscreen-mode');
     if (on) {
       document.body.classList.remove('fullscreen-mode');
-      if (document.fullscreenElement && document.exitFullscreen) {
-        try { await document.exitFullscreen(); } catch (_) {}
-      }
+      if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch (_) {} }
       fullBtn.textContent = '⛶ Vollbild';
     } else {
       document.body.classList.add('fullscreen-mode');
       fullBtn.textContent = '✕ Vollbild schließen';
-      if (document.documentElement.requestFullscreen) {
-        try { await document.documentElement.requestFullscreen(); } catch (_) { /* CSS fullscreen fallback */ }
-      }
+      if (document.documentElement.requestFullscreen) { try { await document.documentElement.requestFullscreen(); } catch (_) {} }
     }
   }
 
@@ -269,18 +235,13 @@
   fullBtn.addEventListener('click', toggleFullscreen);
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement && document.body.classList.contains('fullscreen-mode')) {
-      document.body.classList.remove('fullscreen-mode');
-      fullBtn.textContent = '⛶ Vollbild';
+      document.body.classList.remove('fullscreen-mode'); fullBtn.textContent = '⛶ Vollbild';
     }
   });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && stream) stopCamera();
-  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && running) stopCamera(); });
   window.addEventListener('pagehide', stopCamera);
-
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-  }
 })();
 </script>
 </body>
